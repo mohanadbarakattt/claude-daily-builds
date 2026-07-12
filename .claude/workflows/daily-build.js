@@ -130,21 +130,24 @@ while (!approved) {
   approved = verdicts.every((v) => v && v.approve)
   if (approved) break
 
-  const feedback = verdicts.filter(Boolean).flatMap((v) => v.reasons)
-  if (round % 3 === 0) {
-    log(`WARNING: fix loop still running after ${round} rounds for "${specResult.title}"`)
+  if (round >= 5) {
+    log(`Giving up after ${round} fix rounds for "${specResult.title}" — did not converge`)
+    break
   }
+
+  const feedback = verdicts.filter(Boolean).flatMap((v) => v.reasons)
+  log(`Round ${round} rejected, revising: ${feedback.join(' | ')}`)
   phase('Fix')
   await build(feedback)
 }
 
 return {
-  shipped: true,
+  shipped: approved,
   folderName,
   folderPath,
   title: specResult.title,
   type: specResult.type,
   oneLiner: specResult.one_liner,
   rounds: round,
-  judgeNotes: lastVerdicts.map((v) => v.reasons).flat(),
+  judgeNotes: (lastVerdicts || []).flatMap((v) => (v ? v.reasons : [])),
 }
