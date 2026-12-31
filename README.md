@@ -13,3 +13,6 @@ for how the pipeline works.
 | Date | Project | Type | One-liner |
 |------|---------|------|-----------|
 <!-- new rows appended above this line by the daily pipeline -->
+
+
+Like this? Tip $5 in crypto: https://nowpayments.io/payment/?iid=5335075414
